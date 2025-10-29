@@ -1,0 +1,42 @@
+@model IEnumerable<StudentLeaveRequest.Models.LeaveRequest>
+
+@{
+    ViewData["Title"] = "Leave Summary";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Leave Summary</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Student Name</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Applied On</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentName</td>
+                <td>@item.FromDate.ToShortDateString()</td>
+                <td>@item.ToDate.ToShortDateString()</td>
+                <td>@item.Reason</td>
+                <td>@item.Status</td>
+                <td>@item.AppliedOn.ToShortDateString()</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>

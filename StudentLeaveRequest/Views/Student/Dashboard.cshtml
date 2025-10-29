@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Welcome, @ViewBag.StudentName!</h2>
+
+<p>
+    <a asp-controller="Leave" asp-action="Apply">Apply for Leave</a> |
+    <a asp-controller="Account" asp-action="Logout">Logout</a>
+</p>
